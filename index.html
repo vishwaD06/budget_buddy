@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BudgetU – Student Daily Expense Tracker & Budget Analyser</title>
-  <meta name="description" content="BudgetU helps students track daily expenses, analyse spending habits, and manage budgets with ease. Your smart personal finance companion." />
+  <title>BudgetBuddy – Student Daily Expense Tracker & Budget Analyser</title>
+  <meta name="description"
+    content="BudgetBuddy helps students track daily expenses, analyse spending habits, and manage budgets with ease. Your smart personal finance companion." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
 
   <!-- ──────────────────────────────────────────────────────────────
@@ -19,18 +24,18 @@
     <div class="nav-container">
 
       <!-- Logo -->
-      <a href="#hero" class="nav-logo" id="nav-logo" aria-label="BudgetU Home">
+      <a href="#hero" class="nav-logo" id="nav-logo" aria-label="BudgetBuddy Home">
         <span class="logo-icon">💸</span>
-        <span class="logo-text">Budget<span class="logo-accent">U</span></span>
+        <span class="logo-text">Budget<span class="logo-accent">Buddy</span></span>
       </a>
 
       <!-- Desktop Links -->
       <ul class="nav-links" id="nav-links" role="list">
-        <li><a href="#hero"       class="nav-link active" id="link-hero"       data-section="hero">Home</a></li>
-        <li><a href="#dashboard"  class="nav-link"        id="link-dashboard"  data-section="dashboard">Dashboard</a></li>
-        <li><a href="#tracker"    class="nav-link"        id="link-tracker"    data-section="tracker">Tracker</a></li>
-        <li><a href="#analytics"  class="nav-link"        id="link-analytics"  data-section="analytics">Analytics</a></li>
-        <li><a href="#tips"       class="nav-link"        id="link-tips"       data-section="tips">Tips</a></li>
+        <li><a href="#hero" class="nav-link active" id="link-hero" data-section="hero">Home</a></li>
+        <li><a href="#dashboard" class="nav-link" id="link-dashboard" data-section="dashboard">Dashboard</a></li>
+        <li><a href="#tracker" class="nav-link" id="link-tracker" data-section="tracker">Tracker</a></li>
+        <li><a href="#analytics" class="nav-link" id="link-analytics" data-section="analytics">Analytics</a></li>
+        <li><a href="#tips" class="nav-link" id="link-tips" data-section="tips">Tips</a></li>
       </ul>
 
       <!-- CTA Button -->
@@ -47,11 +52,13 @@
     <!-- Mobile Drawer -->
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
       <ul class="mobile-links" role="list">
-        <li><a href="#hero"       class="mobile-link" id="m-link-hero"       onclick="closeMobileMenu()">🏠 Home</a></li>
-        <li><a href="#dashboard"  class="mobile-link" id="m-link-dashboard"  onclick="closeMobileMenu()">📊 Dashboard</a></li>
-        <li><a href="#tracker"    class="mobile-link" id="m-link-tracker"    onclick="closeMobileMenu()">📋 Tracker</a></li>
-        <li><a href="#analytics"  class="mobile-link" id="m-link-analytics"  onclick="closeMobileMenu()">📈 Analytics</a></li>
-        <li><a href="#tips"       class="mobile-link" id="m-link-tips"       onclick="closeMobileMenu()">💡 Tips</a></li>
+        <li><a href="#hero" class="mobile-link" id="m-link-hero" onclick="closeMobileMenu()">🏠 Home</a></li>
+        <li><a href="#dashboard" class="mobile-link" id="m-link-dashboard" onclick="closeMobileMenu()">📊 Dashboard</a>
+        </li>
+        <li><a href="#tracker" class="mobile-link" id="m-link-tracker" onclick="closeMobileMenu()">📋 Tracker</a></li>
+        <li><a href="#analytics" class="mobile-link" id="m-link-analytics" onclick="closeMobileMenu()">📈 Analytics</a>
+        </li>
+        <li><a href="#tips" class="mobile-link" id="m-link-tips" onclick="closeMobileMenu()">💡 Tips</a></li>
       </ul>
       <button class="mobile-cta" id="mobile-cta-btn" onclick="closeMobileMenu()">Get Started Free →</button>
     </div>
@@ -75,14 +82,16 @@
         <span>Free for students · No credit card needed</span>
       </div>
       <h1 id="hero-heading" class="hero-title">
-        Master Your <span class="gradient-text">Student Budget</span><br/>
+        Master Your <span class="gradient-text">Student Budget</span><br />
         One Day at a Time
       </h1>
       <p class="hero-subtitle">
-        Track daily expenses, visualise where your money goes, and build smart saving habits — all in one beautiful dashboard.
+        Track daily expenses, visualise where your money goes, and build smart saving habits — all in one beautiful
+        dashboard.
       </p>
       <div class="hero-actions">
-        <button class="btn-primary" id="hero-cta-primary" aria-label="Start tracking expenses now">Start Tracking Now →</button>
+        <button class="btn-primary" id="hero-cta-primary" aria-label="Start tracking expenses now">Start Tracking Now
+          →</button>
         <button class="btn-ghost" id="hero-cta-demo" aria-label="View live demo">View Demo</button>
       </div>
       <div class="hero-stats" aria-label="Key statistics">
@@ -135,7 +144,8 @@
           <div class="income-input-group">
             <div class="income-input-wrap">
               <span class="income-rupee">₹</span>
-              <input type="number" id="income-input" class="income-field" placeholder="e.g. 18000" min="0" aria-label="Monthly income in rupees" />
+              <input type="number" id="income-input" class="income-field" placeholder="e.g. 18000" min="0"
+                aria-label="Monthly income in rupees" />
             </div>
             <select id="income-source" class="income-source-select" aria-label="Income source">
               <option value="stipend">🎓 Stipend</option>
@@ -169,8 +179,8 @@
           </div>
           <div class="savings-ring-wrap" aria-hidden="true">
             <svg class="savings-ring" viewBox="0 0 60 60">
-              <circle cx="30" cy="30" r="24" class="ring-bg"/>
-              <circle cx="30" cy="30" r="24" class="ring-fill" id="savings-ring-fill"/>
+              <circle cx="30" cy="30" r="24" class="ring-bg" />
+              <circle cx="30" cy="30" r="24" class="ring-fill" id="savings-ring-fill" />
             </svg>
             <span class="ring-pct" id="savings-ring-pct">0%</span>
           </div>
@@ -202,7 +212,8 @@
         <div class="budget-banner-right">
           <div class="budget-input-wrap">
             <span class="budget-rupee">₹</span>
-            <input type="number" id="budget-limit-input" class="budget-input" placeholder="e.g. 8000" min="0" aria-label="Monthly budget limit in rupees" />
+            <input type="number" id="budget-limit-input" class="budget-input" placeholder="e.g. 8000" min="0"
+              aria-label="Monthly budget limit in rupees" />
           </div>
           <button class="btn-save-budget" id="btn-save-budget" aria-label="Save budget limit">Save Limit</button>
         </div>
@@ -215,11 +226,13 @@
           <div class="form-row">
             <div class="form-group">
               <label for="expense-name" class="form-label">Expense Name</label>
-              <input type="text" id="expense-name" class="form-input" placeholder="e.g. Canteen Lunch" aria-label="Expense name" />
+              <input type="text" id="expense-name" class="form-input" placeholder="e.g. Canteen Lunch"
+                aria-label="Expense name" />
             </div>
             <div class="form-group">
               <label for="expense-amount" class="form-label">Amount (₹)</label>
-              <input type="number" id="expense-amount" class="form-input" placeholder="0.00" min="0" aria-label="Expense amount in rupees" />
+              <input type="number" id="expense-amount" class="form-input" placeholder="0.00" min="0"
+                aria-label="Expense amount in rupees" />
             </div>
           </div>
           <div class="form-row">
@@ -252,7 +265,8 @@
           <div class="export-bar" role="group" aria-label="Export options">
             <button class="btn-export btn-csv" id="btn-export-csv" aria-label="Download expenses as CSV">⬇ CSV</button>
             <button class="btn-export btn-pdf" id="btn-export-pdf" aria-label="Download expenses as PDF">⬇ PDF</button>
-            <button class="btn-export btn-clear" id="btn-clear-all" aria-label="Clear all expenses">🗑 Clear All</button>
+            <button class="btn-export btn-clear" id="btn-clear-all" aria-label="Clear all expenses">🗑 Clear
+              All</button>
           </div>
           <ul class="expense-list" id="expense-list" role="list" aria-label="List of recent expenses">
             <!-- JS injected -->
@@ -320,9 +334,9 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <span class="logo-icon">💸</span>
-        <span class="logo-text">Budget<span class="logo-accent">U</span></span>
+        <span class="logo-text">Budget<span class="logo-accent">Buddy</span></span>
       </div>
-      <p class="footer-copy">© 2026 BudgetU · Built with ❤️ for students everywhere</p>
+      <p class="footer-copy">© 2026 BudgetBuddy · Built with ❤️ for students everywhere</p>
       <div class="footer-links">
         <a href="#hero" class="footer-link" id="f-home">Home</a>
         <a href="#tracker" class="footer-link" id="f-tracker">Tracker</a>
@@ -333,4 +347,5 @@
 
   <script src="app.js"></script>
 </body>
+
 </html>

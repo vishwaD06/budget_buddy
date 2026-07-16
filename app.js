@@ -1,5 +1,5 @@
 /* ================================================================
-   BUDGETU – app.js
+   BUDGETBUDDY – app.js
    Interactive Nav + Expense Tracker + Full Save Features:
    1. localStorage persistence (expenses, budget, savings goal)
    2. Monthly budget limit with live gauge
@@ -32,13 +32,24 @@ function showToast(message, type = 'success', duration = 3200) {
 // ── localStorage Helpers ─────────────────────────────────────────
 const LS = {
   get: (key, fallback) => {
-    try { const v = localStorage.getItem('budgetu_' + key); return v !== null ? JSON.parse(v) : fallback; }
+    try {
+      let v = localStorage.getItem('budgetbuddy_' + key);
+      if (v === null) {
+        v = localStorage.getItem('budgetu_' + key);
+      }
+      return v !== null ? JSON.parse(v) : fallback;
+    }
     catch { return fallback; }
   },
   set: (key, value) => {
-    try { localStorage.setItem('budgetu_' + key, JSON.stringify(value)); } catch {}
+    try { localStorage.setItem('budgetbuddy_' + key, JSON.stringify(value)); } catch {}
   },
-  remove: (key) => { try { localStorage.removeItem('budgetu_' + key); } catch {} }
+  remove: (key) => {
+    try {
+      localStorage.removeItem('budgetbuddy_' + key);
+      localStorage.removeItem('budgetu_' + key);
+    } catch {}
+  }
 };
 
 // ── Navbar Scroll & Active Link ──────────────────────────────────
@@ -247,7 +258,7 @@ document.getElementById('btn-export-csv')?.addEventListener('click', () => {
   const today   = new Date().toISOString().split('T')[0];
 
   a.href     = url;
-  a.download = `budgetu_expenses_${today}.csv`;
+  a.download = `budgetbuddy_expenses_${today}.csv`;
   a.click();
   URL.revokeObjectURL(url);
   showToast(`Exported ${expenses.length} expenses as CSV`, 'success');
@@ -271,7 +282,7 @@ document.getElementById('btn-export-pdf')?.addEventListener('click', () => {
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <title>BudgetU – Expense Report</title>
+  <title>BudgetBuddy – Expense Report</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Segoe UI', sans-serif; background: #f8fafc; color: #1e293b; padding: 40px; }
@@ -291,7 +302,7 @@ document.getElementById('btn-export-pdf')?.addEventListener('click', () => {
 </head>
 <body>
   <div class="header">
-    <div class="logo">Budget<span>U</span></div>
+    <div class="logo">Budget<span>Buddy</span></div>
     <div class="meta"><strong>Expense Report</strong><br/>Generated: ${today}</div>
   </div>
   <h2>📋 All Expenses (${expenses.length} items)</h2>
@@ -300,7 +311,7 @@ document.getElementById('btn-export-pdf')?.addEventListener('click', () => {
     <tbody>${rows}</tbody>
     <tr class="total-row"><td colspan="3"><strong>Total Spent</strong></td><td style="text-align:right">₹${total.toLocaleString('en-IN')}</td></tr>
   </table>
-  <div class="footer">BudgetU – Smart Student Budget Analyser · budgetu.app</div>
+  <div class="footer">BudgetBuddy – Smart Student Budget Analyser · budgetbuddy.app</div>
 </body>
 </html>`;
 
